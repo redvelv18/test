@@ -7,11 +7,11 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    public function register(Request $request) {
+    public function register(Request $request, User $user) {
         $fields = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users',
-            'password' => 'required|confirmed'
+            'password' => 'required|confirmed',
         ]);
 
         $user = $user->create($fields);
@@ -23,6 +23,8 @@ class AuthController extends Controller
             'token' => $token->plainTextToken
         ];
     }
+
+    // ---------------------------------------- //
 
     public function login(Request $request) {
         $request->validate([
@@ -43,6 +45,8 @@ class AuthController extends Controller
             'token' => $token->plainTextToken
         ];
     }
+
+    // ---------------------------------------- //
 
     public function logout(Request $request) {
         $request->user()->tokens()->delete();
